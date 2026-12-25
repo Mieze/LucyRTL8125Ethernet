@@ -933,7 +933,7 @@ IOReturn LucyRTL8125::setMulticastList(IOEthernetAddress *addrs, UInt32 count)
     if (count <= kMCFilterLimit) {
         for (i = 0; i < count; i++, addrs++) {
             bitNumber = ether_crc(6, reinterpret_cast<unsigned char *>(addrs)) >> 26;
-            filter |= (1 << (bitNumber & 0x3f));
+            filter |= (1ULL << (bitNumber & 0x3f));
         }
         multicastFilter = OSSwapInt64(filter);
     } else {
